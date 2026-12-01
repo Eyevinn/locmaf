@@ -29,6 +29,9 @@ older receivers skip, but the canonical `trun` version of video changes.
 - Docs, locmaf.dev and the slides follow the published `draft-einarsson-moq-locmaf-02`: the version is
   `"packagingMetadata": "version=0.4"` instead of `locmafVersion`, and `vi64` cites MOQT draft-23, Section 8.1.
 - The golden-vector corpus records `draftCommit 2485d93`, the commit of `draft-einarsson-moq-locmaf-02`.
+- `locmaf -version` and the build shown at locmaf.dev/tools/ report the version that Go embeds from git, which names the
+  commit between releases. Builds from a source archive set it with
+  `-ldflags "-X github.com/Eyevinn/locmaf/internal.commitVersion=vX.Y.Z"`.
 
 ### Fixed
 

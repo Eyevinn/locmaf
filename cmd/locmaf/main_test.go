@@ -10,6 +10,7 @@ import (
 
 	"github.com/Eyevinn/locmaf"
 	"github.com/Eyevinn/locmaf/conform"
+	"github.com/Eyevinn/locmaf/internal"
 	"github.com/Eyevinn/mp4ff/mp4"
 	"github.com/stretchr/testify/require"
 )
@@ -332,10 +333,11 @@ func TestVectorsGenAndCheck(t *testing.T) {
 func TestVersion(t *testing.T) {
 	var stdout, stderr bytes.Buffer
 	require.Zero(t, run([]string{"-version"}, &stdout, &stderr))
-	require.Regexp(t, `^locmaf v.+\n$`, stdout.String())
+	want := "locmaf " + internal.Version() + "\n"
+	require.Equal(t, want, stdout.String())
 	stdout.Reset()
 	require.Zero(t, run([]string{"--version"}, &stdout, &stderr))
-	require.Regexp(t, `^locmaf v`, stdout.String())
+	require.Equal(t, want, stdout.String())
 }
 
 func TestUsageAndErrors(t *testing.T) {

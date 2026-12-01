@@ -8,6 +8,10 @@
 
 # LOCMAF
 
+[![Go](https://github.com/Eyevinn/locmaf/actions/workflows/go.yml/badge.svg)](https://github.com/Eyevinn/locmaf/actions/workflows/go.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/Eyevinn/locmaf.svg)](https://pkg.go.dev/github.com/Eyevinn/locmaf)
+[![license](https://img.shields.io/github/license/Eyevinn/locmaf.svg)](https://github.com/Eyevinn/locmaf/blob/main/LICENSE)
+
 Reference implementation of **LOCMAF** (Low Overhead CMAF for MOQ) —
 a compact CMAF packaging for MoQ Transport, including DRM-protected
 content. Sample-level objects with a delta moof as small as 2 bytes,
@@ -46,7 +50,15 @@ A catalog signals the version as `"packagingMetadata": "version=0.4"`.
 
 ## Command-line tool
 
-`cmd/locmaf` is a `go install`-able CLI. Exit codes: `0` success,
+`cmd/locmaf` is a CLI:
+
+```sh
+go install github.com/Eyevinn/locmaf/cmd/locmaf@latest
+locmaf -version
+```
+
+`-version` reports the version that Go embeds from git: the release tag,
+or a pseudo-version for a build between releases. Exit codes: `0` success,
 `1` findings (misalignment, corpus drift, or a malformed object),
 `2` usage or I/O error.
 
@@ -149,3 +161,7 @@ served as static files; see [`web/`](web/).
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+The gopher in the social preview (`web/assets/social-preview.svg`) is adapted from the Go gopher, created by
+[Renée French](https://reneefrench.blogspot.com/) and licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

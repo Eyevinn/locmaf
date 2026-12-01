@@ -2,7 +2,7 @@
   "name": "edit-list",
   "description": "video with an offset edit list and non-negative B-frame offsets: trun v0 in every chunk, the CMAF alternative to v1 offsets",
   "locmafVersion": "0.4",
-  "draftCommit": "2d3ec51",
+  "draftCommit": "2485d93",
   "groups": 1,
   "objects": 3,
   "files": {

@@ -23,7 +23,7 @@ carriage, BMDT re-anchoring, event-only chunks, and more.
   (source: [Eyevinn/locmaf-id](https://github.com/Eyevinn/locmaf-id))
 - Explainer site and slides: <https://locmaf.dev> (source in [`web/`](web/))
 - In-browser conformance checker: <https://locmaf.dev/tools/> — client-side, nothing uploaded
-- Packaging version: `"0.4"`
+- Packaging version: `"0.4"`, as defined by `draft-einarsson-moq-locmaf-02`
 
 ## Layout
 
@@ -38,9 +38,11 @@ locmaf/              package locmaf — codec: EncodeCanonical, Decode, Reconstr
 ```
 
 The codec implements packaging version 0.4: the element sequence (genBox / full /
-delta headers), vi64 integers, full 32-bit sample_flags, derived-only
-delta BMDT, scheme-agnostic CENC carriage, and the canonical
-reconstruction (byte-exact moof rebuild including senc/saiz/saio).
+delta headers, or a sole rawBoxes element), vi64 integers, full 32-bit
+sample_flags, derived-only delta BMDT, the delta-coded mfhd sequence number,
+scheme-agnostic CENC carriage, and the canonical reconstruction (byte-exact
+moof rebuild including senc/saiz/saio, with one trun version per video track).
+A catalog signals the version as `"packagingMetadata": "version=0.4"`.
 
 ## Command-line tool
 

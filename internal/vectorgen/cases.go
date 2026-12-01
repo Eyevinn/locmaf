@@ -16,11 +16,10 @@ import (
 	"github.com/Eyevinn/mp4ff/mp4"
 )
 
-// draftCommit is the locmaf-id commit the corpus was generated against
-// (main with LOCMAF 0.4, whose canonical trun version follows the track,
-// Eyevinn/locmaf-id#7). Bump it together with any wire- or
-// canonical-affecting draft change.
-const draftCommit = "2d3ec51"
+// draftCommit is the locmaf-id commit the corpus was generated against:
+// the published draft-einarsson-moq-locmaf-02 (LOCMAF 0.4). Bump it
+// together with any wire- or canonical-affecting draft change.
+const draftCommit = "2485d93"
 
 // chunkSrc is one source chunk of a group: either a moof + mdat pair
 // (with optional genBoxes and decode-equivalent alternate moofs), or a

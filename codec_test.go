@@ -287,7 +287,7 @@ func TestFirstSampleFlagsDeletion(t *testing.T) {
 	require.Equal(t, []uint32{p, p, p}, eff2.Flags, "first sample falls back to the default flags")
 }
 
-// TestUnknownElementTypeRejects: v0.3 has no skip for unknown top-level
+// TestUnknownElementTypeRejects: LOCMAF has no skip for unknown top-level
 // elements — the Object is malformed.
 func TestUnknownElementTypeRejects(t *testing.T) {
 	moov := buildSyntheticMoov(t, 0)
@@ -305,7 +305,7 @@ func TestDeltaWithoutFullRejects(t *testing.T) {
 	require.ErrorIs(t, err, ErrMalformed)
 }
 
-// TestField10InDeltaRejects: BMDT is full-header-only in v0.3.
+// TestField10InDeltaRejects: BMDT is full-header-only.
 func TestField10InDeltaRejects(t *testing.T) {
 	moov := buildSyntheticMoov(t, 0x01010000)
 	samples := []mp4.FullSample{mkSample(3000, 1000, 0x01010000, 0x77)}

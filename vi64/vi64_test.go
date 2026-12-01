@@ -10,7 +10,7 @@ import (
 	"github.com/Eyevinn/locmaf/vi64"
 )
 
-// draftExamples is Table 2 of draft-ietf-moq-transport-18, Section 1.4.1.
+// draftExamples is Table 4 of draft-ietf-moq-transport-23, Section 8.1.
 var draftExamples = []struct {
 	enc     []byte
 	value   uint64
@@ -104,7 +104,7 @@ func TestRoundTrip(t *testing.T) {
 }
 
 // TestNonMinimalAccepted widens value 1 to every encoding length; Parse
-// and Read must accept all of them, per draft-18 ("any encoding length
+// and Read must accept all of them, per draft-23 ("any encoding length
 // that can represent the value is valid").
 func TestNonMinimalAccepted(t *testing.T) {
 	for n := 2; n <= vi64.MaxLen; n++ {

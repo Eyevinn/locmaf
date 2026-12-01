@@ -88,7 +88,10 @@ func EncodeCanonical(genBoxes []GenBox, moof *mp4.MoofBox, mdatPayload []byte,
 // rawBoxes LOCMAF Object — the escape from the moof-header model for
 // content LOCMAF does not otherwise carry: an in-band CMAF Header
 // (ftyp + moov) in self-framed carriage, or a chunk whose moof falls
-// outside the LOCMAF field model. boxes must be one or more complete
+// outside the LOCMAF field model. A chunk with boxes between its moof
+// and its mdat MUST be carried this way, whole, including the boxes
+// before its moof (EncodeCanonical cannot represent it, and its pre-moof
+// boxes must not become genBoxes). boxes must be one or more complete
 // boxes, each carrying its actual size in the 32-bit size field (the
 // ISO size escapes 0 and 1 are not allowed). The element carries no
 // length of its own — the Object length delimits it. A rawBoxes Object

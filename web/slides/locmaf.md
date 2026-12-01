@@ -117,7 +117,7 @@ box header never goes on the wire.
 
 ![w:920](../assets/diagrams/bytes-saved.svg)
 
-Measured with the v0.2 implementation; v0.3 keeps the same 2-byte steady state.
+Measured with the v0.2 implementation; v0.3 and v0.4 keep the same 2-byte steady state.
 
 ---
 
@@ -142,13 +142,14 @@ Measured with the v0.2 implementation; v0.3 keeps the same 2-byte steady state.
 
 # The object payload is an element sequence
 
-![w:660](../assets/diagrams/object-framing.svg)
+![w:560](../assets/diagrams/object-framing.svg)
 
 | element_type | Symbol              | Meaning                                   |
 | ------------ | ------------------- | ----------------------------------------- |
 | 1            | `genBox`            | pre-moof box (`styp`/`prft`/`emsg`), verbatim |
 | 2            | `locmafFullHeader`  | full moof header (absolute)               |
 | 3            | `locmafDeltaHeader` | delta moof header (in-group deltas)       |
+| 4            | `rawBoxes`          | complete boxes verbatim, as the whole object |
 
 ---
 
@@ -160,7 +161,8 @@ The properties block is a flat sequence of `(field_id, value)` tuples — the LO
 - **Odd ID → length-prefixed bytes** — `vi64`-lists element-wise absolute / zigzag
 - Three exceptions: **ID 5** comp-time offsets (zigzag in *both* — signed for B-frames),
   **ID 9** IVs (raw bytes in both), **ID 27** deleted-field list (plain unsigned)
-- **ID 10** (BMDT) is full-header-only; **ID 27** is delta-only
+- **IDs 10** (BMDT) and **18** (`mfhd` sequence number) are full-header-only;
+  **IDs 20** (sequence-number step) and **27** are delta-only
 
 Unknown field IDs are **skipped by parity** — the additive extension path.
 Canonical encoding: ascending IDs, shortest `vi64` forms → byte-identical golden vectors.
@@ -173,6 +175,7 @@ A full moof starts each group (and re-anchors after a discontinuity). It carries
 only fields *not* derivable from the moov's `trex` defaults:
 
 - `trunSampleCount` (always) + `tfdtBaseMediaDecodeTime` (always)
+- `mfhdSequenceNumber` only when it is non-zero
 - Per-sample arrays (`sizes`, `flags`, `comp_time_offsets`) only if the source's
   `tr_flags` set them — `sample_flags` carried as the full 32-bit value
 - **`sizes` is dropped when `trunSampleCount == 1`** — the lone sample's
@@ -192,6 +195,8 @@ For sample-level objects the typical full moof is **~6–20 B**.
    - `vi64`-list (odd ID): zigzag deltas element-wise
    - raw bytes (ID 9 = IV): full bytes verbatim
 3. `deltaDeletedLocmafIDs` (ID 27) lists fields removed since the previous moof
+4. The `mfhd` sequence number is a **delta of delta**: ID 20 carries the change
+   in its step, so +1 per chunk costs 2 B once per group, then nothing
 
 Empty payload = "no field changed since last moof." Steady state: **2 bytes**.
 
@@ -271,13 +276,13 @@ CMSF carries the DRM description; LOCMAF doesn't replace it.
     "drmSystem": { "systemID": "edef8ba9-…", "laURL": "https://lic.example.com/wv",
                    "pssh": "<base64-pssh>" }
   }],
-  "initDataList": [{ "id": "v1init", "type": "base64", "data": "…" }],
   "tracks": [{
     "name": "video_400kbps_avc_drm",
-    "packaging": "locmaf", "locmafVersion": "0.3",
+    "packaging": "locmaf", "packagingMetadata": "version=0.4",
     "contentProtectionRefIDs": ["widevine", "playready"],
     "initRef": "v1init"
-  }]
+  }],
+  "initDataList": [{ "id": "v1init", "type": "inline", "data": "…" }]
 }
 ```
 
@@ -319,7 +324,8 @@ LOCMAF saves **more** relative to CMAF under DRM than on clear content — the e
   **new field IDs** (skipped by the parity rule)
 - Element types are fixed per version — an unknown `element_type` **rejects the
   object**, so no two receivers ever reconstruct different chunks
-- `locmafVersion` (`"0.3"`) signals reinterpretation of existing wire syntax;
+- `"packagingMetadata": "version=0.4"` signals what a receiver cannot ignore:
+  new decode fields, reinterpreted wire syntax, a changed canonical reconstruction;
   a receiver never subscribes to a version it doesn't support —
   the catalog can offer the same source under `cmaf` as fallback
 
@@ -366,7 +372,7 @@ decode → effective values → byte-exact canonical chunk.
 
 # References
 
-- [draft-einarsson-moq-locmaf](https://datatracker.ietf.org/doc/draft-einarsson-moq-locmaf/) — **LOCMAF (this specification)**
+- [draft-einarsson-moq-locmaf](https://datatracker.ietf.org/doc/draft-einarsson-moq-locmaf/) — **LOCMAF (this specification)**; -02 defines version 0.4
 - [draft-ietf-moq-transport](https://datatracker.ietf.org/doc/draft-ietf-moq-transport/) — Media over QUIC Transport
 - [draft-ietf-moq-cmsf](https://datatracker.ietf.org/doc/draft-ietf-moq-cmsf/) — CMAF MoQ Streaming Format
 - [draft-ietf-moq-loc](https://datatracker.ietf.org/doc/draft-ietf-moq-loc/) — Low Overhead Container

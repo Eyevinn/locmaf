@@ -26,4 +26,4 @@ This repo is normally checked out inside the moq-workspace Go workspace (`../go.
 
 ## On a packaging-version bump
 
-Three places move together: the `locmaf.Version` constant, the moqlivemock catalog gate, and the locmaf.dev version strings (see `web/`). The msf-catalog-validator checks only the form of the version (`x.y`), so it moves only when the signaling changes, as it did when 0.4 moved the version into `packagingMetadata`.
+Three places move together: the `locmaf.Version` constant, the moqlivemock catalog gate, and the locmaf.dev version strings (see `web/`). The msf-catalog-validator checks how a `locmaf` track signals its version, not the value, so it needs a change only when that signaling changes.

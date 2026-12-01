@@ -2,7 +2,7 @@
   "name": "genboxes",
   "description": "prft and emsg boxes ride verbatim as genBox elements ahead of full and delta headers",
   "locmafVersion": "0.4",
-  "draftCommit": "2d3ec51",
+  "draftCommit": "2485d93",
   "groups": 1,
   "objects": 2,
   "files": {

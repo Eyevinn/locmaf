@@ -2,7 +2,7 @@
   "name": "first-sample-flags",
   "description": "sync-led chunks: ID 12 emitted, then deleted via ID 27, then re-introduced by delta",
   "locmafVersion": "0.4",
-  "draftCommit": "2d3ec51",
+  "draftCommit": "2485d93",
   "groups": 1,
   "objects": 3,
   "files": {

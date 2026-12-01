@@ -4,7 +4,8 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-Each release notes which LOCMAF packaging version (`locmafVersion`) it implements.
+Each release notes which LOCMAF packaging version it implements (signaled in the catalog by the `version` key
+of `packagingMetadata`, the `locmafVersion` track field up to `"0.3"`).
 
 ## [Unreleased]
 
@@ -25,6 +26,9 @@ older receivers skip, but the canonical `trun` version of video changes.
   `TRUN_VERSION`.
 - `EncodeCanonical` rejects a source `moof` without `mfhd`, `conform` no longer reports `SEQUENCE_ZEROED`, and
   `locmaf dump` shows a non-zero sequence number.
+- Docs, locmaf.dev and the slides follow the published `draft-einarsson-moq-locmaf-02`: the version is
+  `"packagingMetadata": "version=0.4"` instead of `locmafVersion`, and `vi64` cites MOQT draft-23, Section 8.1.
+- The golden-vector corpus records `draftCommit 2485d93`, the commit of `draft-einarsson-moq-locmaf-02`.
 
 ### Fixed
 

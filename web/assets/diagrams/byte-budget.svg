@@ -91,9 +91,9 @@
     <text x="12" y="22" class="note">every one is already known to the receiver</text>
 
     <g transform="translate(12,32)">
-      <rect x="0" y="0" width="316" height="26" rx="4" fill="#33aa55" opacity="0.30" stroke="#33aa55" stroke-width="1.2"/>
+      <rect x="0" y="0" width="316" height="26" rx="4" fill="#61B5E5" opacity="0.30" stroke="#61B5E5" stroke-width="1.2"/>
       <text x="8"   y="17" class="lbl">sequence_number</text>
-      <text x="308" y="17" class="note" text-anchor="end">not used</text>
+      <text x="308" y="17" class="note" text-anchor="end">prev + step</text>
     </g>
     <g transform="translate(12,64)">
       <rect x="0" y="0" width="316" height="26" rx="4" fill="#33aa55" opacity="0.30" stroke="#33aa55" stroke-width="1.2"/>

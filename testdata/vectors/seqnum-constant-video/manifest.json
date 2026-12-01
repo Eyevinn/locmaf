@@ -2,7 +2,7 @@
   "name": "seqnum-constant-video",
   "description": "one mfhd sequence number per group on video with varying sizes and an IDR first sample: deltas carry the sample fields but never ID 20",
   "locmafVersion": "0.4",
-  "draftCommit": "2d3ec51",
+  "draftCommit": "2485d93",
   "groups": 2,
   "objects": 6,
   "files": {

@@ -2,7 +2,7 @@
   "name": "event-only",
   "description": "zero-sample event chunks: emsg genBoxes, full header per chunk, empty mdat",
   "locmafVersion": "0.4",
-  "draftCommit": "2d3ec51",
+  "draftCommit": "2485d93",
   "groups": 1,
   "objects": 2,
   "files": {

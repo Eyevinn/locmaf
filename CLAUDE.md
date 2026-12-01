@@ -11,7 +11,7 @@ The reference implementation of **LOCMAF** (Low Overhead CMAF for MOQ), a compac
 
 ## Spec source of truth
 
-The Internet-Draft `draft-einarsson-moq-locmaf` — source in `Eyevinn/locmaf-id`, published via the datatracker. **One packaging version at a time**: this module implements exactly one `locmafVersion` (currently `"0.3"`); older packaging versions are reachable via old module tags, not runtime switches. Cite the version-independent draft URL, never a pinned revision.
+The Internet-Draft `draft-einarsson-moq-locmaf` — source in `Eyevinn/locmaf-id`, published via the datatracker. **One packaging version at a time**: this module implements exactly one LOCMAF packaging version (currently `"0.4"`, defined by `draft-einarsson-moq-locmaf-02` and signaled in the catalog as `"packagingMetadata": "version=0.4"`, which replaced the `locmafVersion` track field); older packaging versions are reachable via old module tags, not runtime switches. Cite the version-independent draft URL, never a pinned revision.
 
 ## Commands
 
@@ -22,8 +22,8 @@ make lint             # golangci-lint run
 cd web && npm run build   # build the site; deploy with ./update_site.sh from the root
 ```
 
-This repo is normally checked out inside the moq-workspace Go workspace (`../go.work` has `use ./locmaf`), so moqlivemock picks up local changes instantly. Releases are plain semver tags `vX.Y.Z` at the root, reserved for the Go module; `CHANGELOG.md` records which `locmafVersion` each release implements.
+This repo is normally checked out inside the moq-workspace Go workspace (`../go.work` has `use ./locmaf`), so moqlivemock picks up local changes instantly. Releases are plain semver tags `vX.Y.Z` at the root, reserved for the Go module; `CHANGELOG.md` records which packaging version each release implements.
 
 ## On a packaging-version bump
 
-Four places move together: the `locmaf.Version` constant, the moqlivemock catalog gate, the msf-catalog-validator CUE pin, and the locmaf.dev version strings (see `web/`).
+Three places move together: the `locmaf.Version` constant, the moqlivemock catalog gate, and the locmaf.dev version strings (see `web/`). The msf-catalog-validator checks only the form of the version (`x.y`), so it moves only when the signaling changes, as it did when 0.4 moved the version into `packagingMetadata`.

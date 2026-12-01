@@ -143,6 +143,9 @@
     <p>
       <code>base_media_decode_time</code> is derived implicitly from the previous moof's sample durations;
       a timeline discontinuity (splice, capture gap) re-anchors with a new full header.
+      The <code>mfhd</code> sequence number is coded as a delta of a delta: a delta header carries only
+      the change in its step, so a constant sequence costs nothing, and one that advances by 1 per chunk
+      costs 2 bytes in the group's first delta and nothing after that.
       The <code>mdat</code> box header never goes on the wire — its length is implied by the MoQ object length.
     </p>
     <figure class="figure">
@@ -179,7 +182,7 @@
     </div>
     <figure class="figure" style="margin-top:32px;">
       <img src="./assets/diagrams/bytes-saved.svg" alt="Bar chart comparing 26 040 bytes of CMAF moof overhead to 592 bytes of LOCMAF wire bytes."/>
-      <figcaption>Measured with the v0.2 implementation; v0.3 keeps the same 2-byte steady state and the numbers are unchanged.</figcaption>
+      <figcaption>Measured with the v0.2 implementation; v0.3 and v0.4 keep the same 2-byte steady state.</figcaption>
     </figure>
     <figure class="figure">
       <img src="./assets/diagrams/delta-stream.svg" alt="Timeline of one MoQ group: a full moof followed by a brief IDR-transition delta and then a long run of 2-byte steady-state delta moofs."/>
@@ -216,7 +219,8 @@
     <h3>An element sequence</h3>
     <p>
       Every MoQ object is zero or more <code>genBox</code> elements, exactly one
-      moof header (full or delta), and the raw <code>mdat</code> payload.
+      moof header (full or delta), and the raw <code>mdat</code> payload — or a
+      single <code>rawBoxes</code> element that carries complete boxes verbatim.
       Each element starts with an <code>element_type</code> <a href="https://datatracker.ietf.org/doc/draft-ietf-moq-transport/"><code>vi64</code></a>:
     </p>
     <table>
@@ -225,6 +229,7 @@
         <tr><td>1</td><td>genBox</td><td>one generic pre-moof box (styp / prft / emsg / uuid), carried verbatim</td></tr>
         <tr><td>2</td><td>locmafFullHeader</td><td>full moof header (absolute encoding)</td></tr>
         <tr><td>3</td><td>locmafDeltaHeader</td><td>delta moof header (in-group deltas)</td></tr>
+        <tr><td>4</td><td>rawBoxes</td><td>complete boxes verbatim, as the whole object: an in-band init, or a chunk the moof header cannot express</td></tr>
       </tbody>
     </table>
     <p>
@@ -238,7 +243,8 @@
       the catalog's <code>packaging: "locmaf"</code> declaration scopes the bytes
       before any object arrives. Extension happens through new <code>genBox</code>
       box types and new field IDs (unknown field IDs are skipped via the parity
-      rule); the element types themselves are fixed per <code>locmafVersion</code>.
+      rule); the element types themselves are fixed per LOCMAF version, which the
+      track signals as <code>"packagingMetadata": "version=0.4"</code>.
     </p>
     <h3>Steady-state delta moof in two bytes</h3>
     <figure class="delta-moof">
@@ -305,14 +311,14 @@
       "pssh": "base64-pssh-box"
     }
   }],
-  "initDataList": [{ "id": "v1init", "type": "base64", "data": "..." }],
   "tracks": [{
     "name": "video_400kbps_avc_drm",
     "packaging": "locmaf",
-    "locmafVersion": "0.3",
+    "packagingMetadata": "version=0.4",
     "contentProtectionRefIDs": ["widevine", "playready", "fairplay"],
     "initRef": "v1init"
-  }]
+  }],
+  "initDataList": [{ "id": "v1init", "type": "inline", "data": "..." }]
 }</code></pre>
     <p>
       The receiver picks the first <code>refID</code> whose <code>drmSystem.systemID</code> matches a CDM it can talk to,
@@ -486,19 +492,20 @@
       <div>
         <h2>Status</h2>
         <p>
-          The packaging is at <code>locmafVersion&nbsp;"0.3"</code>, specified in
-          <a href="https://datatracker.ietf.org/doc/draft-einarsson-moq-locmaf/">draft-einarsson-moq-locmaf</a>
-          and advertised in the CMSF catalog Track entry whenever
+          The packaging is at version 0.4, specified in
+          <a href="https://datatracker.ietf.org/doc/draft-einarsson-moq-locmaf/">draft-einarsson-moq-locmaf-02</a>
+          (December 2026) and advertised in the CMSF catalog Track entry as
+          <code>"packagingMetadata": "version=0.4"</code> whenever
           <code>packaging == "locmaf"</code>. Following the June 2026 MoQ interim,
           LOCMAF is being folded into
           <a href="https://datatracker.ietf.org/doc/draft-ietf-moq-cmsf/">CMSF</a>
           as a packaging mode rather than proceeding as a standalone draft.
         </p>
         <p>
-          The Go reference encoder and decoder live in <code>Eyevinn/locmaf</code>
-          and are used by the <code>Eyevinn/moqlivemock</code> server and subscriber;
-          the browser player is <code>Eyevinn/warp-player</code>. All three implement
-          v0.3 and interoperate end to end.
+          The Go reference encoder and decoder live in <code>Eyevinn/locmaf</code>,
+          which implements v0.4. They are used by the <code>Eyevinn/moqlivemock</code>
+          server and subscriber, which also implement v0.4. The browser player
+          <code>Eyevinn/warp-player</code> plays both v0.3 and v0.4.
         </p>
       </div>
     </div>

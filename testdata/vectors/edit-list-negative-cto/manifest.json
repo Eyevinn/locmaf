@@ -2,7 +2,7 @@
   "name": "edit-list-negative-cto",
   "description": "video with an offset edit list and a negative offset in the middle chunk: trun v1 in that chunk only, v0 in the others",
   "locmafVersion": "0.4",
-  "draftCommit": "2d3ec51",
+  "draftCommit": "2485d93",
   "groups": 1,
   "objects": 3,
   "files": {

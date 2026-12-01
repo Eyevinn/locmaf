@@ -77,7 +77,7 @@ fifty-six of the hundred. Four version-and-flags words add sixteen more. So
 seventy-two of the hundred bytes carry no media information.
 
 What is left is six numbers, and the receiver already knows every one. Sequence
-number: unused. Track ID: in the init. Sample size: equals the mdat length,
+number: the previous one plus the same step. Track ID: in the init. Sample size: equals the mdat length,
 which MoQ gave you as the object length. Decode time: previous plus previous
 duration. Sample count: one. Data offset: literally a hundred — the header
 describing its own size.
@@ -114,8 +114,9 @@ at this scale. Same media underneath. 356 bytes becomes 258."
 IF ASKED about duration: it normally sits in trex in the moov. If it does not,
 CMAF pays +4 B on every fragment (104 B); LOCMAF pays +3 B once per group.
 IF ASKED about fidelity: the receiver rebuilds a function-identical CMAF chunk
-(sequence numbers zeroed) — normative canonical reconstruction, golden-vector
-pinned, so conformant receivers agree byte for byte. Straight into MSE.
+(sequence numbers kept, coded as a delta of delta) — normative canonical
+reconstruction, golden-vector pinned, so conformant receivers agree byte for
+byte. Straight into MSE.
 -->
 
 ---

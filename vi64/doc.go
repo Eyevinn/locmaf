@@ -1,5 +1,5 @@
 // Package vi64 implements the MOQT variable-length integer encoding
-// (Section 1.4.1 of draft-ietf-moq-transport-18) and the zigzag signed
+// (Section 8.1 of draft-ietf-moq-transport-23) and the zigzag signed
 // variant that LOCMAF (draft-einarsson-moq-locmaf) layers on top of it.
 //
 // The encoding uses the number of leading 1 bits of the first byte to
@@ -13,8 +13,8 @@
 // for values 0-63, and the QUIC varint cannot represent values above
 // 2^62-1 at all. draft-ietf-moq-transport-17 introduced this encoding
 // but forbade the 7-byte form (leading byte 0xFC or 0xFD); draft-18
-// legalized it. This package implements draft-18, which LOCMAF
-// references normatively.
+// legalized it, and the encoding is unchanged through draft-23, which
+// LOCMAF references normatively.
 //
 // Append and Len always use the shortest form, as LOCMAF's canonical
 // encoding requires on the encode side. Parse and Read accept

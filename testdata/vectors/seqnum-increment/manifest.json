@@ -2,7 +2,7 @@
   "name": "seqnum-increment",
   "description": "mfhd sequence number +1 per chunk across groups and through the 2^32 wrap: ID 18 in each full header, one ID 20 step of +1 in the first delta of each group",
   "locmafVersion": "0.4",
-  "draftCommit": "2d3ec51",
+  "draftCommit": "2485d93",
   "groups": 2,
   "objects": 6,
   "files": {

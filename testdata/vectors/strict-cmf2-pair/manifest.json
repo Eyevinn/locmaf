@@ -2,7 +2,7 @@
   "name": "strict-cmf2-pair",
   "description": "two decode-equivalent source encodings (per-sample values vs tfhd defaults) yield one canonical object",
   "locmafVersion": "0.4",
-  "draftCommit": "2d3ec51",
+  "draftCommit": "2485d93",
   "groups": 1,
   "objects": 1,
   "representationPairs": 1,

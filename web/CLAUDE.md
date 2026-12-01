@@ -63,4 +63,4 @@ All diagrams under `assets/diagrams/` are hand-written SVG (no build step), desi
 
 ### Spec source of truth
 
-The LOCMAF specification is the Internet-Draft `draft-einarsson-moq-locmaf` (source in `Eyevinn/locmaf-id`, published via the datatracker). The site copy and slide deck are summarized from it. When the spec changes, the byte counts / element types / field tables here must follow. The site currently describes wire v0.3 (element types 1 = genBox, 2 = full, 3 = delta; vi64 integers; no IANA actions).
+The LOCMAF specification is the Internet-Draft `draft-einarsson-moq-locmaf` (source in `Eyevinn/locmaf-id`, published via the datatracker). The site copy and slide deck are summarized from it. When the spec changes, the byte counts / element types / field tables here must follow. The site currently describes LOCMAF 0.4, defined by `draft-einarsson-moq-locmaf-02` and signaled as `"packagingMetadata": "version=0.4"` (element types 1 = genBox, 2 = full, 3 = delta, 4 = rawBoxes; vi64 integers; the mfhd sequence number derived from a delta-coded step; no IANA actions).

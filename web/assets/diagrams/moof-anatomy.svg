@@ -14,9 +14,9 @@
     <rect x="0" y="0" width="400" height="316" rx="8" fill="#1f1f1f" stroke="#646464" stroke-width="1"/>
 
     <!-- mfhd -->
-    <rect x="12" y="14" width="376" height="26" rx="4" fill="#33aa55" opacity="0.18" stroke="#33aa55"/>
+    <rect x="12" y="14" width="376" height="26" rx="4" fill="#61B5E5" opacity="0.18" stroke="#61B5E5"/>
     <text x="24"  y="32" class="field">mfhd · sequence_number</text>
-    <text x="376" y="32" class="note" text-anchor="end">omitted</text>
+    <text x="376" y="32" class="note" text-anchor="end">derived</text>
 
     <!-- traf header (tfhd) -->
     <rect x="12" y="48" width="376" height="78" rx="4" fill="#33aa55" opacity="0.18" stroke="#33aa55"/>

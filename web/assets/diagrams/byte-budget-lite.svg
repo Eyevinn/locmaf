@@ -71,9 +71,9 @@
   <rect x="486" y="34" width="370" height="330" rx="8" fill="#1f1f1f" stroke="#646464"/>
 
   <g>
-    <rect x="498" y="52" width="346" height="26" rx="4" fill="#33aa55" opacity="0.30" stroke="#33aa55"/>
+    <rect x="498" y="52" width="346" height="26" rx="4" fill="#61B5E5" opacity="0.30" stroke="#61B5E5"/>
     <text x="508" y="70" class="lbl">sequence_number</text>
-    <text x="834" y="70" class="note" text-anchor="end">not used</text>
+    <text x="834" y="70" class="note" text-anchor="end">prev + step</text>
 
     <rect x="498" y="84" width="346" height="26" rx="4" fill="#33aa55" opacity="0.30" stroke="#33aa55"/>
     <text x="508" y="102" class="lbl">track_ID</text>

@@ -2,7 +2,7 @@
   "name": "varying-sizes",
   "description": "video-like varying sizes: ID 1 carries n−1 entries, the last derives from P",
   "locmafVersion": "0.4",
-  "draftCommit": "2d3ec51",
+  "draftCommit": "2485d93",
   "groups": 1,
   "objects": 3,
   "files": {

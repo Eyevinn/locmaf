@@ -9,8 +9,12 @@ of `packagingMetadata`, the `locmafVersion` track field up to `"0.3"`).
 
 ## [Unreleased]
 
-Implements LOCMAF packaging version `"0.4"`. The wire format is that of `"0.3"` plus the sequence-number fields, which
-older receivers skip, but the canonical `trun` version of video changes.
+_Nothing yet._
+
+## [0.3.0] - 2026-12-01
+
+Implements LOCMAF packaging version `"0.4"`, as defined by `draft-einarsson-moq-locmaf-02`. The wire format is that of
+`"0.3"` plus the sequence-number fields, which older receivers skip, but the canonical `trun` version of video changes.
 
 ### Added
 
@@ -187,6 +191,7 @@ Implements LOCMAF packaging version `"0.3"`.
 - Site and slides rewritten for wire v0.3 (element types, vi64,
   packaging framing, no IANA actions) and shortened.
 
+[0.3.0]: https://github.com/Eyevinn/locmaf/releases/tag/v0.3.0
 [0.2.1]: https://github.com/Eyevinn/locmaf/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Eyevinn/locmaf/releases/tag/v0.2.0
 [0.1.1]: https://github.com/Eyevinn/locmaf/releases/tag/v0.1.1

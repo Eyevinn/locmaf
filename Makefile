@@ -24,5 +24,10 @@ web:
 deploy: web
 	./update_site.sh
 
+# web/assets/social-preview.png is the social preview of the repository: a gopher and the logo on a card, at the 1280x640
+# that GitHub asks for. GitHub has no API for it, so a new one is uploaded by hand in the repository settings.
+web/assets/social-preview.png: web/assets/social-preview.svg web/assets/logomark-dark.svg
+	rsvg-convert -o $@ $<
+
 clean:
 	rm -rf web/public out

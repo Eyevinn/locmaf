@@ -32,7 +32,7 @@ import (
 
 func main() {
 	js.Global().Set("locmafVersion", js.ValueOf(locmaf.Version))
-	js.Global().Set("locmafBuild", js.ValueOf(internal.GetVersion()))
+	js.Global().Set("locmafBuild", js.ValueOf(internal.Version()))
 	js.Global().Set("locmafInspect", js.FuncOf(inspect))
 	js.Global().Set("locmafVerify", js.FuncOf(verify))
 	js.Global().Set("locmafDump", js.FuncOf(dump))

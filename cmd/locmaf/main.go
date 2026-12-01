@@ -58,7 +58,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	case cmdVectors:
 		return runVectors(args[1:], stdout, stderr)
 	case "-version", "--version", "version":
-		fmt.Fprintf(stdout, "locmaf %s\n", internal.GetVersion())
+		fmt.Fprintf(stdout, "locmaf %s\n", internal.Version())
 		return 0
 	case "-h", "--help", "help":
 		usage(stdout)
